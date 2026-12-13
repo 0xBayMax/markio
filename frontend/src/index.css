@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+@theme {
+  /* Brand Colors */
+  --color-brand: var(--brand);
+  --color-brand-start: var(--brand-start);
+  --color-brand-mid: var(--brand-mid);
+  --color-brand-end: var(--brand-end);
+
+  /* Semantic Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Typography */
+  --font-display: "General Sans", "Inter", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  
+  /* Hardcore Utilitarian Radius */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+}
+
+@layer base {
+  :root {
+    --brand: #F08D01;
+    --brand-start: #E8551A;
+    --brand-mid: #F08D01;
+    --brand-end: #F5B500;
+    
+    --background: #F7F2E9;
+    --foreground: #0B0B0C;
+    --surface: #ffffff;
+    --border: #e2dacd;
+    --muted: rgba(0, 0, 0, 0.05);
+    --muted-foreground: #59595a;
+  }
+
+  .dark {
+    --background: #0B0B0C;
+    --foreground: #F7F2E9;
+    --surface: #141416;
+    --border: #2b2b2e;
+    --muted: rgba(255, 255, 255, 0.05);
+    --muted-foreground: #a1a1aa;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .text-gradient-sunset {
+    background-image: linear-gradient(135deg, var(--brand-start), var(--brand-mid), var(--brand-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-sunset {
+    background-image: linear-gradient(135deg, var(--brand-start), var(--brand-mid), var(--brand-end));
+  }
+  
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  .animate-scan {
+    animation: scan 2s linear infinite;
+  }
+
+  @keyframes sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+  .animate-sweep {
+    animation: sweep 2s infinite linear;
+  }
+}

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+aiosqlite
+pydantic
+pydantic-settings
+python-multipart
+httpx
+yt-dlp
+faster-whisper
+imageio-ffmpeg
+platformdirs
+pywebview

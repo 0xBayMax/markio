@@ -1,0 +1,28 @@
+# ===== 敏感信息（严禁入库）=====
+# SSL 证书与私钥
+_.markio.pro/
+*.private.key
+*.pfx
+*.jks
+
+# 支付商户证书与私钥（微信/支付宝）
+Markio-pay/
+
+# 环境变量（数据库/JWT/AI服务/支付密钥）
+.env
+.env.*
+!.env.example
+
+# 部署脚本（含服务器登录凭证）
+frontend/deploy.exp
+frontend/deploy_dual.sh
+
+# ===== Python =====
+__pycache__/
+*.pyc
+
+# ===== 系统文件 =====
+.DS_Store
+
+# ===== 构建产物/压缩包 =====
+*.tar.gz
