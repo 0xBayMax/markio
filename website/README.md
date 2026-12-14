@@ -56,11 +56,11 @@ npm run check-seo  # 检查预渲染后的 HTML 是否包含正文和关键词
 
 ## 部署
 
-官网是纯静态文件，**正式发布请用 `npm run prender` 的产物**，把 `dist/` 里的全部内容上传到静态服务器的站点根目录即可（例如 `/var/www/markio-landing`，参考仓库中的 `deploy/nginx-www.markio.pro.conf`）。
+官网是纯静态文件，**正式发布请用 `npm run prender` 的产物**，把 `dist/` 里的全部内容上传到静态服务器的站点根目录即可。
 
 ```bash
 npm run prender
-rsync -avz --delete dist/ user@server:/var/www/markio-landing/
+rsync -avz --delete dist/ user@server:/path/to/site/
 ```
 
 注意事项：
