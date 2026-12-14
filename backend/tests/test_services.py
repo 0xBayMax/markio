@@ -72,6 +72,38 @@ async def test_llm_chat_strips_think_and_retries_without_max_tokens(monkeypatch)
     assert len(calls) == 2 and "max_tokens" not in calls[1]
 
 
+def _mock_llm(monkeypatch, handler):
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: real_client(transport=httpx.MockTransport(handler), **kw))
+
+
+# 推理模型（如 MiniMax-M4）可能把 max_tokens 全用在思考上，正文为空、finish_reason=length
+_THINK_ONLY = {"choices": [{"finish_reason": "length", "message": {"content": "", "reasoning_content": "想了很久"}}]}
+
+
+async def test_llm_chat_retries_with_bigger_budget_when_reasoning_eats_tokens(monkeypatch):
+    budgets = []
+
+    def handler(request: httpx.Request):
+        budget = json.loads(request.content)["max_tokens"]
+        budgets.append(budget)
+        if budget <= 8000:
+            return httpx.Response(200, json=_THINK_ONLY)
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "正文"}}]})
+
+    _mock_llm(monkeypatch, handler)
+    cfg = UserSettings(llm_base_url="https://api.example.com/v1", llm_api_key="k", llm_model="MiniMax-M4")
+    assert await llm_client.chat("hi", cfg) == "正文"
+    assert budgets[0] == 8000 and budgets[1] > 8000
+
+
+async def test_llm_chat_explains_when_output_budget_still_used_up(monkeypatch):
+    _mock_llm(monkeypatch, lambda request: httpx.Response(200, json=_THINK_ONLY))
+    cfg = UserSettings(llm_base_url="https://api.example.com/v1", llm_api_key="k", llm_model="MiniMax-M4")
+    with pytest.raises(Exception, match="思考"):
+        await llm_client.chat("hi", cfg)
+
+
 def test_vad_chunks_merge_up_to_limit(monkeypatch):
     import faster_whisper.vad as vad
     sr = whisper_client.SAMPLE_RATE

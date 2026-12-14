@@ -105,22 +105,41 @@ class LLMClient:
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": 8000,
         }
-        # 本地模型可能很慢，超时放宽到 10 分钟
-        async with httpx.AsyncClient(timeout=600.0) as client:
+
+        async def post(client: httpx.AsyncClient) -> httpx.Response:
             resp = await client.post(url, headers=headers, json=payload)
             # 部分新模型不接受 max_tokens 参数，去掉后重试一次
             if resp.status_code == 400 and "max_tokens" in resp.text:
                 payload.pop("max_tokens")
                 resp = await client.post(url, headers=headers, json=payload)
+            return resp
+
+        # 本地模型可能很慢，超时放宽到 10 分钟
+        async with httpx.AsyncClient(timeout=600.0) as client:
+            resp = await post(client)
+            content, finish = self._parse(resp)
+            # 推理模型（如 MiniMax-M4）可能把输出额度全用在思考上，正文为空；加大额度重试一次
+            if not content and finish == "length" and "max_tokens" in payload:
+                logger.info("LLM used up max_tokens while reasoning, retrying with a bigger budget")
+                payload["max_tokens"] = 32000
+                resp = await post(client)
+                content, finish = self._parse(resp)
+        if not content:
+            if finish == "length":
+                raise Exception("大模型的输出额度在思考阶段就用完了，没有生成正文。可以换一个非推理模型，或在服务商那里关闭思考模式后重试。")
+            raise Exception("大模型返回了空内容，请检查模型名是否正确。")
+        return content
+
+    @staticmethod
+    def _parse(resp: httpx.Response) -> tuple[str, str | None]:
+        """返回（去掉思考过程后的正文, finish_reason）；接口报错时直接抛出。"""
         if resp.status_code == 429:
             raise Exception("大模型接口限流或额度用尽（429），请稍后重试或检查账户余额。")
         if resp.status_code >= 400:
             raise Exception(f"大模型接口返回 {resp.status_code}：{resp.text[:300]}")
-        content = resp.json().get("choices", [{}])[0].get("message", {}).get("content", "") or ""
-        content = _THINK_RE.sub("", content).strip()
-        if not content:
-            raise Exception("大模型返回了空内容，请检查模型名是否正确。")
-        return content
+        choice = (resp.json().get("choices") or [{}])[0]
+        content = (choice.get("message") or {}).get("content") or ""
+        return _THINK_RE.sub("", content).strip(), choice.get("finish_reason")
 
 
 llm_client = LLMClient()

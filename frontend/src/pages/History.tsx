@@ -261,6 +261,11 @@ export function History() {
                     }`}>
                       {task.status === 'completed' ? '成功' : task.status === 'failed' ? '失败' : '处理中'}
                     </span>
+                    {task.status === 'failed' && task.error_message && (
+                      <p className="mt-1.5 mx-auto max-w-[240px] text-xs text-red-500 dark:text-red-400 whitespace-normal line-clamp-2" title={task.error_message}>
+                        {task.error_message}
+                      </p>
+                    )}
                   </td>
                   <td className="px-6 py-4 text-center whitespace-nowrap">
                     <div className="flex items-center justify-center gap-2">
@@ -295,7 +300,7 @@ export function History() {
                           variant="ghost" 
                           size="sm" 
                           className="px-2"
-                          disabled={task.status !== 'completed'}
+                          disabled={task.status !== 'completed' && task.status !== 'failed'}
                           onClick={() => handleReveal(task.id)}
                           title="打开所在文件夹"
                         >

@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="MARKIO_", extra="ignore")
 
     PROJECT_NAME: str = "Markio"
-    VERSION: str = "0.1.0"
+    VERSION: str = "0.1.1"
     API_V1_STR: str = "/api/v1"
 
     # 用户数据目录：macOS ~/Library/Application Support/Markio，Windows %LOCALAPPDATA%\Markio

@@ -46,7 +46,7 @@ exe = EXE(
     name="Markio",
     console=False,
     upx=False,
-    icon=str(ROOT.parent / "frontend/public/favicon.ico") if sys.platform == "win32" else None,
+    icon=str(ROOT / "assets/icon.ico") if sys.platform == "win32" else None,
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="Markio", upx=False)
 
@@ -54,6 +54,7 @@ if sys.platform == "darwin":
     app = BUNDLE(
         coll,
         name="Markio.app",
+        icon=str(ROOT / "assets/icon.icns"),
         bundle_identifier="pro.markio.desktop",
         info_plist={
             "CFBundleName": "Markio",
