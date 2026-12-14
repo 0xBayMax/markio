@@ -7,7 +7,7 @@ const WAVEFORM = [42, 68, 35, 80, 55, 92, 47, 73, 30, 64, 88, 51, 39, 76, 58, 95
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[100svh] flex items-center justify-center pt-36 pb-16 overflow-hidden bg-[#0B0B0C]">
+    <section className="relative min-h-[100svh] flex items-center justify-center pt-28 pb-16 overflow-hidden bg-[#0B0B0C]">
       {/* Abstract Background Grid */}
       <div className="absolute inset-0 z-0 opacity-20"
            style={{ backgroundImage: 'radial-gradient(#2b2b2e 1px, transparent 1px)', backgroundSize: '32px 32px' }} />

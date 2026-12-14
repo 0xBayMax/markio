@@ -5,7 +5,7 @@ const privacyFeatures = [
   {
     icon: <ServerOff className="w-5 h-5 text-[#00503E]" />,
     title: "Markio 没有服务器",
-    desc: "桌面版不依赖任何 Markio 云端服务，也不需要注册账号。你的文件不会上传给 Markio，文件和处理结果都保存在你自己的电脑上。"
+    desc: "桌面版不连接任何 Markio 服务器，也不需要注册账号。你的文件不会上传给 Markio，文件和处理结果都保存在你自己的电脑上。"
   },
   {
     icon: <Send className="w-5 h-5 text-[#00503E]" />,

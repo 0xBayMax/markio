@@ -8,7 +8,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
-        {/* 云端版旧路径（/auth、/dashboard、/pricing、/terms 等）统一回首页 */}
+        {/* 旧路径（/auth、/dashboard、/pricing、/terms 等）统一回首页 */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

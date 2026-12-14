@@ -4,8 +4,6 @@
 
 Markio 是一个开源的桌面应用（macOS / Windows），全部处理都在你自己的电脑上完成。语音转写可以用本机算力（faster-whisper），也可以接你自己的 API；整理文章用你自己的大模型 Key，或者本地的 Ollama / LM Studio。
 
-> 原 markio.pro 云端版已停止服务，官网只保留介绍和下载。
-
 ## 功能
 
 - 本地文件（MP3、MP4、WAV、M4A、MOV、MKV 等）或视频链接（YouTube、B 站等，基于 yt-dlp）

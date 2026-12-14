@@ -34,7 +34,7 @@ _MODEL_FILES = ["config.json", "preprocessor_config.json", "model.bin", "tokeniz
 
 
 def format_segments(segments: list[dict]) -> str:
-    """一行一句、前面带 "- "，句子之间空一行（与云端版产物格式一致）。"""
+    """一行一句、前面带 "- "，句子之间空一行。"""
     lines = [f"- {s['text'].strip()}" for s in segments if s.get("text", "").strip()]
     return "\n\n".join(lines)
 

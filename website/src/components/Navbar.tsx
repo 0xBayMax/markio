@@ -45,14 +45,6 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
-      {/* 页首提示：云端版停止服务 */}
-      <div className="bg-[#141416] border-b border-[#2b2b2e]">
-        <p className="max-w-[1200px] mx-auto px-4 md:px-6 py-2 text-center text-xs md:text-sm text-[#F7F2E9]">
-          <span className="hidden sm:inline text-[#F08D01] font-mono mr-2">[公告]</span>
-          Markio 云端版已停止服务，现以开源桌面版继续提供。
-        </p>
-      </div>
-
       <div className="max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center cursor-pointer" onClick={() => navigate('/')}>

@@ -31,7 +31,7 @@ for (const [file, route] of files) {
 
   // 关键词检查（仅首页）
   if (route === '/') {
-    const keywords = ['音视频转文字', '开源', 'AGPL-3.0', 'GitHub', '逐字稿', 'SRT', '本地', '云端版已停止服务', '常见问题', '蜀ICP备2025152162号-3'];
+    const keywords = ['音视频转文字', '开源', 'AGPL-3.0', 'GitHub', '逐字稿', 'SRT', '本地', '常见问题', '蜀ICP备2025152162号-3'];
     console.log(`\n--- 关键词检查 ---`);
     for (const kw of keywords) {
       console.log(`  ${text.includes(kw) ? '✓' : '✗'} ${kw}`);

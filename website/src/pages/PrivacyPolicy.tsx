@@ -32,7 +32,7 @@ export function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-[#0B0B0C] font-sans selection:bg-[#F08D01] selection:text-[#0B0B0C]">
       <Navbar />
-      <main className="pt-44 pb-20 max-w-[800px] mx-auto px-6">
+      <main className="pt-36 pb-20 max-w-[800px] mx-auto px-6">
         <div className="mb-12">
           <h1 className="text-3xl md:text-5xl font-bold text-[#F7F2E9] mb-4 font-display">隐私政策</h1>
           <p className="text-[#59595a]">最后更新日期：2026 年 12 月</p>
@@ -42,7 +42,7 @@ export function PrivacyPolicy() {
           <section>
             <h2 className="text-2xl font-bold mb-4 text-[#F08D01]">1. 适用范围</h2>
             <p className="mb-4 text-[#59595a]">
-              本政策适用于 Markio 官网（www.markio.pro）以及 Markio 开源桌面版。Markio 云端版已停止服务，现以开源桌面版继续提供。
+              本政策适用于 Markio 官网（www.markio.pro）以及 Markio 开源桌面版。
             </p>
           </section>
 
