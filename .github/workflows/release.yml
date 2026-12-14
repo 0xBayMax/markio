@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14          # Apple Silicon
+          - os: macos-latest      # Apple Silicon；macos-14 已被 GitHub 下线
             artifact: Markio-macOS-arm64.dmg
           - os: windows-latest
             artifact: Markio-Windows-x64.zip
