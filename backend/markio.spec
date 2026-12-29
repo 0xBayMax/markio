@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 
+from deno import find_deno_bin
 from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 ROOT = Path(SPECPATH)
@@ -19,7 +20,8 @@ if not (WEB / "index.html").exists():
 VERSION = re.search(r'VERSION: str = "([^"]+)"', (ROOT / "app/core/config.py").read_text(encoding="utf-8")).group(1)
 
 datas = [(str(WEB), "web")]
-binaries = []
+# yt-dlp 下载 YouTube 要用的 JS 运行时，放在 bin/ 下 find_deno_bin() 才找得到
+binaries = [(find_deno_bin(), "bin")]
 # app 里的模块大多在运行时才导入（转写、下载），显式全部收进来
 hiddenimports = collect_submodules("app") + ["aiosqlite", "sqlalchemy.dialects.sqlite.aiosqlite"]
 # ctranslate2 的动态库、faster-whisper 的 VAD 模型（assets/silero_vad_v6.onnx）、tokenizers 没有现成 hook

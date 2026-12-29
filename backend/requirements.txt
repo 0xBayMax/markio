@@ -6,7 +6,7 @@ pydantic
 pydantic-settings
 python-multipart
 httpx
-yt-dlp
+yt-dlp[default,deno]
 faster-whisper
 imageio-ffmpeg
 platformdirs

@@ -92,7 +92,7 @@ cd frontend && npm run build && cd ../backend
 ## 已知限制
 
 - 暂不支持说话人分离
-- YouTube 经常调整反爬策略，yt-dlp 可能需要额外安装 [Deno](https://deno.com) 或更新版本才能下载；下载失败时可以先把视频存到本地再导入
+- YouTube 经常调整反爬策略，安装包自带的 yt-dlp 过一段时间可能失效，需要更新 Markio；下载失败时可以先把视频存到本地再导入
 - 本地模型在 CPU 上跑 large 档会比较慢，长音频建议用 small / large-v3-turbo 或在线 API
 
 ## 目录结构

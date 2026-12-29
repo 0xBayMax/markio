@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 import yt_dlp
+from deno import find_deno_bin
 
 from app.services.media import ffmpeg_exe
 
@@ -14,7 +15,10 @@ _BASE_OPTS = {
     "quiet": True,
     "no_warnings": True,
     "noplaylist": True,
+    # YouTube 需要 JS 运行时才能解出稳定的下载地址，Deno 随包提供
+    "js_runtimes": {"deno": {"path": find_deno_bin()}},
 }
+_MAX_ATTEMPTS = 3
 
 
 class VideoDownloaderClient:
@@ -45,11 +49,14 @@ class VideoDownloaderClient:
                     raise Exception("无法解析该链接。")
                 return Path(ydl.prepare_filename(info))
 
-        try:
-            return await asyncio.to_thread(_download)
-        except yt_dlp.utils.DownloadError as e:
-            logger.error(f"yt-dlp 下载失败 {video_url}: {e}")
-            raise Exception(f"视频链接下载失败：{e}")
+        for attempt in range(1, _MAX_ATTEMPTS + 1):
+            try:
+                return await asyncio.to_thread(_download)
+            except yt_dlp.utils.DownloadError as e:
+                logger.error(f"yt-dlp 第 {attempt} 次下载失败 {video_url}: {e}")
+                # YouTube 会随机拒绝部分下载地址（403），重新解析拿到新地址通常就能下载
+                if "HTTP Error 403" not in str(e) or attempt == _MAX_ATTEMPTS:
+                    raise Exception(f"视频链接下载失败：{e}")
 
 
 video_downloader_client = VideoDownloaderClient()

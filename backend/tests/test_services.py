@@ -1,10 +1,11 @@
 import json
+from pathlib import Path
 
 import httpx
 import pytest
 
 from app.core.user_settings import UserSettings
-from app.services import media
+from app.services import media, video_downloader
 from app.services.llm_client import llm_client
 from app.services import whisper_client
 from app.services.whisper_client import ApiWhisper, parse_api_result, spread_segments, split_sentences
@@ -167,3 +168,45 @@ async def test_vad_path_offsets_and_request_format(monkeypatch, tmp_path, api_ty
     else:
         assert starts[0] == 0.0 and starts[2] == 30.0 and len(starts) == 4
     assert list(tmp_path.glob("vad_*.wav")) == []  # 临时切片已删除
+
+
+def _mock_ydl(monkeypatch, errors):
+    """依次抛出 errors 里的错误，用完后下载成功；返回每次创建 YoutubeDL 时的参数。"""
+    created = []
+
+    class FakeYDL:
+        def __init__(self, opts):
+            created.append(opts)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def extract_info(self, url, download):
+            if errors:
+                raise video_downloader.yt_dlp.utils.DownloadError(errors.pop(0))
+            return {"id": "x"}
+
+        def prepare_filename(self, info):
+            return "source.webm"
+
+    monkeypatch.setattr(video_downloader.yt_dlp, "YoutubeDL", FakeYDL)
+    return created
+
+
+async def test_download_retries_403_with_fresh_url_and_uses_bundled_deno(monkeypatch, tmp_path):
+    created = _mock_ydl(monkeypatch, ["HTTP Error 403: Forbidden"] * 2)
+    path = await video_downloader.video_downloader_client.download_audio("https://youtu.be/x", tmp_path)
+    assert path.name == "source.webm"
+    assert len(created) == 3
+    assert Path(created[0]["js_runtimes"]["deno"]["path"]).is_file()
+
+
+@pytest.mark.parametrize("error, attempts", [("HTTP Error 403: Forbidden", 3), ("Private video", 1)])
+async def test_download_gives_up_with_reason(monkeypatch, tmp_path, error, attempts):
+    created = _mock_ydl(monkeypatch, [error] * 5)
+    with pytest.raises(Exception, match=f"视频链接下载失败：{error}"):
+        await video_downloader.video_downloader_client.download_audio("https://youtu.be/x", tmp_path)
+    assert len(created) == attempts
